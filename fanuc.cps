@@ -4,8 +4,8 @@
 
   FANUC post processor configuration.
 
-  $Revision: 44241 dfc999302e8789d1e445cafcc2556fa68b2d5722 $
-  $Date: 2026-09-02 11:49:45 $
+  $Revision: 44242 3cf9e6b9a2316d35ea15c48009d2b6baa5ce6b7c $
+  $Date: 2026-09-07 11:41:47 $
 
   FORKID {04622D27-72F0-45d4-85FB-DB346FD1AE22}
 */
@@ -4160,14 +4160,15 @@ function protectedProbeMove(_cycle, x, y, z) {
   var _y = yOutput.format(y);
   var _z = zOutput.format(z);
   var macroCall = settings.probing.macroCall;
+  var feedrate = getParameter("operation:tool_feedProbeLink", _cycle.feedrate);
   if (_z && z >= getCurrentPosition().z) {
-    writeBlock(macroCall, "P" + 9810, _z, getFeed(cycle.feedrate)); // protected positioning move
+    writeBlock(macroCall, "P" + 9810, _z, getFeed(feedrate)); // protected positioning move
   }
   if (_x || _y) {
-    writeBlock(macroCall, "P" + 9810, _x, _y, getFeed(highFeedrate)); // protected positioning move
+    writeBlock(macroCall, "P" + 9810, _x, _y, getFeed(feedrate)); // protected positioning move
   }
   if (_z && z < getCurrentPosition().z) {
-    writeBlock(macroCall, "P" + 9810, _z, getFeed(cycle.feedrate)); // protected positioning move
+    writeBlock(macroCall, "P" + 9810, _z, getFeed(feedrate)); // protected positioning move
   }
 }
 // <<<<< INCLUDED FROM include_files/protectedProbeMove_renishaw.cpi
